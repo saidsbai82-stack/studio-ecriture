@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>ورشة الخط العربي</title>
+<title>استوديو الخط العربي</title>
 <meta name="claude:search" content="Interactive Arabic calligraphy learning studio. Children pick or type a name, choose one of seven script styles, then trace dashed letters, words or their name with a reed pen and coloured ink. Includes scoring, stars and achievement badges. Looks like an ink-navy and parchment classroom smartboard activity.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,29 +131,23 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 #srow .btn{min-height:30px;font-size:13px;padding:3px 11px;border-radius:10px}
 #hd .row .btn,.acts .btn{min-height:30px;font-size:13px;padding:3px 11px;border-radius:10px}
 }
-#lang{position:absolute;top:4px;inset-inline-end:0;min-width:0;width:auto;min-height:44px;border:0;border-radius:99px;padding:6px 14px;font:700 15px var(--ui);background:#fff;color:var(--text);cursor:pointer}
-@media(max-width:640px){#lang{position:static;margin:0 0 6px 6px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body>
 <header>
 <button id="pb">🏅 إنجازاتي</button>
-<select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="en">English</option></select>
-<h1>ورشة الخط العربي</h1>
+<h1>لغة الضاد تجمعنا</h1>
 <p class="sub">سِحْرُ الخَطِّ العَرَبِيِّ</p>
 </header>
 <main>
 <section id="s1" class="card">
-<div class="row" style="margin:0 0 14px;align-items:center"><button class="btn" id="gb">🖼 المعرض</button></div>
+<div class="row" style="margin:0 0 14px;align-items:center"><button class="btn gold" id="lvb">🏫 اختيار المستوى</button><button class="btn" id="gb">🖼 المعرض</button><span class="note" id="lvn"></span></div>
 <h2>اكتب ولوّن اسمك</h2>
 <p class="hint">ابحث عن اسمك واضغط عليه، أو اكتبه:</p>
 <div class="chips" id="chips"></div>
 <div class="row"><input id="nm" placeholder="اكتب اسمك هنا" maxlength="20" autocomplete="off"><button class="btn go" id="ok">اختيار</button></div>
 <div class="row hide" id="ered"><button class="btn" id="ed">✏️ تعديل الأسماء</button></div>
-<details class="deco"><summary>🔒 الخصوصية</summary>
-<p class="note">كل الأسماء والنجوم والأعمال محفوظة في ذاكرة هذا المتصفح على هذا الجهاز فقط، ولا ترسلها الصفحة إلى أي مكان. مسح بيانات المتصفح يحذفها أيضاً.</p>
-<div class="row"><button class="btn" id="wipe">🗑 مسح كل البيانات المحفوظة</button></div></details>
 </section>
 
 <section id="s2" class="card hide">
@@ -191,13 +185,24 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 <h2>إنجازاتي</h2>
 <p class="hint" id="tot"></p>
 <div class="badges" id="bds"></div>
-<div class="row"><button class="btn dark" id="back3">→ العودة إلى الورشة</button></div>
+<div class="row"><button class="btn dark" id="back3">→ العودة إلى الاستوديو</button></div>
 </section>
-
+<section id="s5" class="card hide">
+<h2>المستويات الدراسية</h2>
+<p class="hint">اختر مستوى لتظهر أسماء متعلميه، أو أضف مستوى جديداً.</p>
+<div class="chips" id="lvl"></div>
+<div class="row"><input id="ln" placeholder="اسم المستوى الجديد" maxlength="30" autocomplete="off"><button class="btn go" id="la">➕ إضافة مستوى</button></div>
+<div class="scroll" id="lsug"></div>
+<div class="row hide" id="lpanel"><input id="lin" maxlength="30" aria-label="اسم المستوى"><button class="btn go" id="lsave">حفظ الاسم</button><button class="btn" id="ldel">🗑 حذف المستوى</button></div>
+<div class="row"><button class="btn" id="le">✏️ تعديل المستويات</button><button class="btn" id="lno">بدون مستوى (أسماء تجريبية)</button><button class="btn dark" id="lback">→ رجوع</button></div>
+<details class="deco"><summary>🔒 الخصوصية</summary>
+<p class="note">كل الأسماء والمستويات والنجوم محفوظة في ذاكرة هذا المتصفح على هذا الجهاز فقط، ولا ترسلها الصفحة إلى أي مكان. مسح بيانات المتصفح يحذفها أيضاً.</p>
+<div class="row"><button class="btn" id="wipe">🗑 مسح كل البيانات المحفوظة</button></div></details>
+</section>
 <section id="s6" class="card hide">
 <h2>🖼 معرض الإنتاجات</h2>
 <p class="hint">تُحفظ هنا نسخة من كل عمل تضغط عليه «تحقّق» أو «حفظ في المعرض»، على هذا الجهاز فقط. ⭐ تعني أنه محفوظ في المعرض.</p>
-<div class="row" style="align-items:center"><select id="gl" aria-label="التلميذ"></select><select id="gk" aria-label="النوع"><option value="all">كل ما كُتب (مكتوب ومحفوظ)</option><option value="saved">المحفوظة فقط</option></select><span class="note" id="gcount"></span></div>
+<div class="row" style="align-items:center"><select id="gl" aria-label="المستوى"></select><select id="gk" aria-label="النوع"><option value="all">كل ما كُتب (مكتوب ومحفوظ)</option><option value="saved">المحفوظة فقط</option></select><span class="note" id="gcount"></span></div>
 <div class="gg" id="gg"></div>
 <div class="row"><button class="btn go" id="gx">📦 تصدير الكل (ZIP)</button><button class="btn dark" id="gback">→ رجوع</button></div>
 </section>
@@ -232,28 +237,54 @@ const g=$('#g'),c=$('#c'),gx=g.getContext('2d'),cx=c.getContext('2d');
 const lf=$('#lf'),ld=$('#ld'),lfr=$('#lfr'),fx=lf.getContext('2d'),dx=ld.getContext('2d'),frx=lfr.getContext('2d');
 let W=0,H=0,D=1;
 
-function show(n){['s1','s2','s3','s4','s5','s6'].forEach((id,i)=>{const e=$('#'+id);if(e)e.classList.toggle('hide',i+1!==n)});document.body.classList.toggle('cmp',n===3);window.scrollTo({top:0})}
+function show(n){['s1','s2','s3','s4','s5','s6'].forEach((id,i)=>$('#'+id).classList.toggle('hide',i+1!==n));document.body.classList.toggle('cmp',n===3);window.scrollTo({top:0})}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* step 1: name */
+const SUG=['التعليم الأولي','الأول ابتدائي','الثاني ابتدائي','الثالث ابتدائي','الرابع ابتدائي','الخامس ابتدائي','السادس ابتدائي','الأولى إعدادي','الثانية إعدادي','الثالثة إعدادي'];
+const lvOf=l=>G.roster.filter(x=>x.l===l);
 const uid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function renderS1(){const r=G.roster;
-$('#ered').classList.toggle('hide',!r.length);$('#ed').textContent=S.edit?'✓ تم':'✏️ تعديل الأسماء';
-$('#chips').innerHTML=r.length?r.map((x,i)=>`<button class="chip ${S.del===x.id?'del':''}" data-id="${x.id}" style="--c:${CH[i%4]}">${S.edit?(S.del===x.id?'حذف '+x.n+'؟ ✕':'✕ '+x.n):x.n}</button>`).join(''):NAMES.map((n,i)=>`<button class="chip" data-n="${n}" style="--c:${CH[i%4]}">${n}</button>`).join('')}
+function renderS1(){if(G.lvl&&!G.levels.includes(G.lvl))G.lvl='';const L=G.lvl;
+$('#lvn').textContent=L?'المستوى: '+L:'بدون مستوى (أسماء تجريبية)';
+$('#ered').classList.toggle('hide',!L);$('#ed').textContent=S.edit?'✓ تم':'✏️ تعديل الأسماء';
+const l=L?lvOf(L):[];
+$('#chips').innerHTML=!L?NAMES.map((n,i)=>`<button class="chip" data-n="${n}" style="--c:${CH[i%4]}">${n}</button>`).join(''):l.length?l.map((x,i)=>`<button class="chip ${S.del===x.id?'del':''}" data-id="${x.id}" style="--c:${CH[i%4]}">${S.edit?(S.del===x.id?'حذف '+x.n+'؟ ✕':'✕ '+x.n):x.n}</button>`).join(''):'<div class="empty">لا توجد أسماء في هذا المستوى بعد. اكتب أول اسم في الخانة أدناه.</div>'}
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;
 if(b.dataset.n){setName(b.dataset.n);return}
 const id=b.dataset.id;if(S.edit){if(S.del===id){G.roster=G.roster.filter(x=>x.id!==id);delete G.prog[id];wAll().then(a=>a.filter(r=>r.sid===id).forEach(r=>wDel(r.id)));S.del='';save()}else S.del=id;renderS1()}else pick(id)};
 $('#ed').onclick=()=>{S.edit=!S.edit;S.del='';renderS1()};
 $('#ok').onclick=()=>{const v=$('#nm').value.trim().slice(0,20);if(!v){$('#nm').focus();return}
-let st=G.roster.find(x=>x.n===v);if(!st){st={id:uid(),n:v};G.roster.push(st);save()}$('#nm').value='';pick(st.id)};
+if(G.lvl){let st=G.roster.find(x=>x.n===v&&x.l===G.lvl);if(!st){st={id:uid(),n:v,l:G.lvl};G.roster.push(st);save()}$('#nm').value='';pick(st.id)}else setName(v)};
 $('#nm').onkeydown=e=>{if(e.key==='Enter')$('#ok').click()};
 function setName(n){S.sid='';S.name=n;P=G.prog['']||(G.prog['']=newP());S.mode='name';S.item=n;buildStyles();show(2)}
 function pick(id){const st=G.roster.find(x=>x.id===id);if(!st)return;S.sid=id;S.name=st.n;P=G.prog[id]||(G.prog[id]=newP());S.mode='name';S.item=S.name;buildStyles();show(2)}
 const home=()=>{S.edit=false;S.del='';renderS1();show(1)};
 $('#back1').onclick=$('#bst').onclick=home;
+
+/* levels manager */
+function renderLv(){
+$('#lvl').innerHTML=G.levels.length?G.levels.map((l,i)=>`<button class="chip ${S.lsel===l?'del':''}" data-l="${l}" style="--c:${CH[i%4]}">${S.ledit?'✏️ ':''}${l}<small>${lvOf(l).length} اسم${G.lvl===l?' · الحالي':''}</small></button>`).join(''):'<div class="empty">لا توجد مستويات بعد. أضف مستواك الأول من الأسفل.</div>';
+$('#lsug').innerHTML=SUG.filter(x=>!G.levels.includes(x)).map(x=>`<button class="it" data-s="${x}">+ ${x}</button>`).join('');
+$('#le').textContent=S.ledit?'✓ تم':'✏️ تعديل المستويات';
+$('#lpanel').classList.toggle('hide',!(S.ledit&&S.lsel));$('#lin').value=S.lsel||'';$('#ldel').textContent='🗑 حذف المستوى';S.ldel=false}
+function addLv(v){v=v.trim().slice(0,30);if(!v)return;if(!G.levels.includes(v)){G.levels.push(v);save();toast('أُضيف المستوى: '+v)}else toast('هذا المستوى موجود')}
+$('#lvb').onclick=()=>{S.ledit=false;S.lsel='';renderLv();show(5)};
+$('#lback').onclick=home;
+$('#lno').onclick=()=>{G.lvl='';save();home()};
+$('#la').onclick=()=>{addLv($('#ln').value);$('#ln').value='';renderLv()};
+$('#ln').onkeydown=e=>{if(e.key==='Enter')$('#la').click()};
+$('#lsug').onclick=e=>{const b=e.target.closest('.it');if(b){addLv(b.dataset.s);renderLv()}};
+$('#lvl').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const l=b.dataset.l;
+if(S.ledit){S.lsel=l;renderLv()}else{G.lvl=l;save();home()}};
+$('#le').onclick=()=>{S.ledit=!S.ledit;S.lsel='';renderLv()};
+$('#lsave').onclick=()=>{const o=S.lsel,n=$('#lin').value.trim().slice(0,30);
+if(n&&n!==o&&!G.levels.includes(n)){G.levels=G.levels.map(x=>x===o?n:x);G.roster.forEach(r=>{if(r.l===o)r.l=n});if(G.lvl===o)G.lvl=n;S.lsel=n;save();toast('تم تعديل الاسم')}else if(n!==o)toast('الاسم فارغ أو مستعمل');renderLv()};
+$('#ldel').onclick=()=>{const o=S.lsel;if(!o)return;
+if(!S.ldel){S.ldel=true;$('#ldel').textContent='اضغط مرة أخرى: سيُحذف المستوى وأسماؤه';return}
+lvOf(o).forEach(r=>{delete G.prog[r.id];wAll().then(a=>a.filter(w=>w.sid===r.id).forEach(w=>wDel(w.id)))});G.roster=G.roster.filter(r=>r.l!==o);G.levels=G.levels.filter(x=>x!==o);if(G.lvl===o)G.lvl='';S.lsel='';save();toast('حُذف المستوى');renderLv()};
 $('#wipe').onclick=()=>{if(!S.wipe){S.wipe=true;$('#wipe').textContent='اضغط مرة أخرى للتأكيد: سيُمسح كل شيء';return}
 S.wipe=false;$('#wipe').textContent='🗑 مسح كل البيانات المحفوظة';try{localStorage.removeItem('khat7')}catch(e){}
-wClear();G={roster:[],mine:[],prog:{},lang:LG};P=G.prog['']=newP();S.sid='';S.name='';toast('مُسحت كل البيانات من هذا الجهاز');renderS1()};
+wClear();G={roster:[],mine:[],prog:{},lvl:'',levels:[]};P=G.prog['']=newP();S.sid='';S.name='';toast('مُسحت كل البيانات من هذا الجهاز');renderLv()};
 
 /* step 2: styles */
 function buildStyles(){
@@ -266,7 +297,7 @@ function list(){return S.mode==='name'?[S.name]:S.mode==='letters'?LET:S.mode===
 function text(){const t=S.mode==='name'?S.name:S.item;return S.tash?t:t.replace(/[\u064B-\u065F\u0670]/g,'')}
 async function enter(){
 const s=ST[S.st];if(!P.styles.includes(s[0])){P.styles.push(s[0]);save();award()}
-show(3);$('#who').textContent=S.name;S.mode=S.mode||'name';if(!S.item||S.mode==='name')S.item=S.name;
+show(3);$('#who').textContent=S.sid?`${S.name} · ${(G.roster.find(x=>x.id===S.sid)||{}).l||''}`:S.name;S.mode=S.mode||'name';if(!S.item||S.mode==='name')S.item=S.name;
 renderTabs();renderItems();renderSb();renderTools();renderDeco();await redraw()}
 function renderTabs(){$('#srow').classList.toggle('hide',S.mode!=='sent');$('.trow').classList.toggle('stack',S.mode!=='name');$('#tg').textContent='التشكيل: '+(S.tash?'ظاهر':'مخفي');
 $('#tabs').innerHTML=[['name','اسمي'],['letters','الحروف'],['words','كلمات'],['sent','جمل']].filter(t=>t[0]!=='name'||S.name).map(t=>`<button class="tab ${S.mode===t[0]?'on':''}" data-m="${t[0]}">${t[1]}</button>`).join('')}
@@ -421,15 +452,13 @@ function compose(){const o=document.createElement('canvas');o.width=c.width;o.he
 x.fillStyle=S.bg;x.fillRect(0,0,o.width,o.height);[lf,c,ld].forEach(k=>x.drawImage(k,0,0));
 x.setTransform(D,0,0,D,0,0);drawFrame(x,W,H,S.frame);
 return o}
-let DL=null;
-async function getDL(){if(DL)return DL;try{const c=window.claude||(typeof claude!=='undefined'?claude:null);DL=c?await c.use('downloads'):null}catch(e){DL=null}
-if(DL){$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide')}return DL}
-getDL();setTimeout(getDL,2500);
-const dlErr=e=>{const c=e&&e.code;if(c==='declined')return;
-toast(c==='rate_limited'?'انتظر لحظة ثم أعد المحاولة':c==='host_unavailable'?'هذا التطبيق لا يدعم الحفظ، افتح الصفحة في متصفح':c==='too_large'?'الملف كبير جداً، صدّر تلميذاً واحداً في كل مرة':'تعذّر الحفظ ('+(c||(e&&e.message)||'خطأ')+')')};
-async function saveImg(){if(!W)return;if(!await getDL()){toast('الحفظ غير متاح في هذا العرض');return}
+const dlFallback={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}};
+let DL=dlFallback;
+$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide');
+(async()=>{try{const d=await window.claude?.use('downloads');if(d)DL=d}catch(e){}})();
+async function saveImg(){if(!DL||!W)return;
 try{const b=await new Promise(r=>compose().toBlob(r,'image/png'));await DL.save({filename:'khat-art.png',data:b});P.saved=true;save();award();capture(true);toast('تم حفظ الصورة 💾')}
-catch(e){dlErr(e)}}
+catch(e){if(!e||e.code!=='declined')toast('تعذّر الحفظ هنا')}}
 $('#sv').onclick=$('#pvs').onclick=saveImg;
 $('#pr').onclick=()=>{if(!W)return;$('#pvi').src=compose().toDataURL('image/png');$('#pv').classList.remove('hide')};
 $('#pvx').onclick=()=>$('#pv').classList.add('hide');
@@ -453,56 +482,30 @@ const txt=text(),sty=ST[S.st],id=`${S.sid||'g'}|${txt}|${sty[0]}`,old=await wGet
 await wPut({id,sid:S.sid,name:S.name,text:txt,style:sty[1],ts:Date.now(),saved:!!saved||!!(old&&old.saved),blob:b,th:t.toDataURL('image/jpeg',.82)})}
 $('#gal').onclick=async()=>{if(!W)return;await capture(true);P.saved=true;save();award();toast('حُفظ في المعرض 🖼')};
 const stOf=r=>r.sid&&G.roster.find(x=>x.id===r.sid);
+const lvlOf=r=>{const t=stOf(r);return t?t.l:''};
 const nameOf=r=>{const t=stOf(r);return t?t.n:(r.name||'بدون اسم')};
 let GL=[];
 async function items(){const lf=$('#gl').value,k=$('#gk').value;let a=await wAll();
-a=a.filter(r=>(k==='saved'?r.saved:true)&&(lf==='*'||(lf==='_'?!r.sid:r.sid===lf)));return a.sort((x,y)=>y.ts-x.ts)}
+a=a.filter(r=>(k==='saved'?r.saved:true)&&(lf==='*'||(lf==='_'?!lvlOf(r):lvlOf(r)===lf)));return a.sort((x,y)=>y.ts-x.ts)}
 async function renderG(){GL=await items();$('#gcount').textContent=GL.length+' إنتاج';
-$('#gg').innerHTML=GL.length?GL.map((r,i)=>`<figure class="gi"><img src="${r.th}" alt="${nameOf(r)}"><figcaption>${r.saved?'⭐ ':''}${nameOf(r)} · ${r.text}<br><small>${r.style}</small></figcaption><button class="btn" data-i="${i}">${S.gdel===i?'احذف؟':'✕'}</button></figure>`).join(''):'<div class="empty">لا توجد إنتاجات بعد. اضغط «تحقّق» بعد الكتابة، أو «حفظ في المعرض».</div>'}
+$('#gg').innerHTML=GL.length?GL.map((r,i)=>`<figure class="gi"><img src="${r.th}" alt="${nameOf(r)}"><figcaption>${r.saved?'⭐ ':''}${nameOf(r)} · ${r.text}<br><small>${lvlOf(r)||'بدون مستوى'} · ${r.style}</small></figcaption><button class="btn" data-i="${i}">${S.gdel===i?'احذف؟':'✕'}</button></figure>`).join(''):'<div class="empty">لا توجد إنتاجات بعد. اضغط «تحقّق» بعد الكتابة، أو «حفظ في المعرض».</div>'}
 function openG(from){S.gfrom=from;S.gdel=-1;
-$('#gl').innerHTML=`<option value="*">كل التلاميذ</option>`+G.roster.map(x=>`<option value="${x.id}">${x.n}</option>`).join('')+`<option value="_">أسماء غير محفوظة</option>`;
-$('#gl').value=S.sid&&G.roster.some(x=>x.id===S.sid)?S.sid:'*';renderG();show(6)}
+$('#gl').innerHTML=`<option value="*">كل المستويات</option>`+G.levels.map(l=>`<option>${l}</option>`).join('')+`<option value="_">بدون مستوى</option>`;
+$('#gl').value=G.lvl&&G.levels.includes(G.lvl)?G.lvl:'*';renderG();show(6)}
 $('#gb').onclick=()=>openG('s1');$('#gb2').onclick=()=>openG('s3');
 $('#gl').onchange=$('#gk').onchange=()=>{S.gdel=-1;renderG()};
 $('#gback').onclick=()=>S.gfrom==='s3'?show(3):home();
 $('#gg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
 if(S.gdel===i){await wDel(GL[i].id);S.gdel=-1;toast('حُذف الإنتاج')}else S.gdel=i;renderG()};
-async function needZip(){if(window.JSZip)return true;
-for(const u of ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js']){
-await new Promise(r=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>r(1);sc.onerror=()=>r(0);document.head.appendChild(sc)});if(window.JSZip)return true}return false}
 $('#gx').onclick=async()=>{const a=await items();if(!a.length){toast('لا توجد إنتاجات للتصدير');return}
-if(!await getDL()){toast('التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح');return}
-toast('جارٍ تجهيز الملف…');
-if(!await needZip()){toast('تعذّر تحميل أداة الضغط، تحقق من الاتصال');return}
+if(!window.JSZip){toast('تعذّر تحميل أداة الضغط، تحقق من الاتصال');return}
+if(!DL){toast('التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح');return}
 const z=new JSZip(),seen={},cl=x=>(x||'').replace(/[\\/:*?"<>|\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x';
-a.forEach(r=>{const base=`${cl(nameOf(r))}/${cl(r.text)} - ${cl(r.style)}.png`;let f=base;
+a.forEach(r=>{const base=`${cl(lvlOf(r)||'بدون مستوى')}/${cl(nameOf(r))}/${cl(r.text)} - ${cl(r.style)}.png`;let f=base;
 if(seen[base]){seen[base]++;f=base.replace(/\.png$/,` (${seen[base]}).png`)}else seen[base]=1;z.file(f,r.blob)});
 try{const b=await z.generateAsync({type:'blob'});await DL.save({filename:'khat-works.zip',data:b});toast(`تم تصدير ${a.length} إنتاج ✅`)}
-catch(e){dlErr(e)}};
+catch(e){if(!e||e.code!=='declined')toast('تعذّر التصدير')}};
 renderS1();
-const TR={"ورشة الخط العربي":["Taller de caligrafía árabe","Atelier de calligraphie arabe","Arabic Calligraphy Workshop"],"سِحْرُ الخَطِّ العَرَبِيِّ":["La magia de la caligrafía árabe","La magie de la calligraphie arabe","The Magic of Arabic Calligraphy"],"🏅 إنجازاتي":["🏅 Mis logros","🏅 Mes réussites","🏅 My achievements"],"إنجازاتي":["Mis logros","Mes réussites","My achievements"],"🖼 المعرض":["🖼 Galería","🖼 Galerie","🖼 Gallery"],"اكتب ولوّن اسمك":["Escribe y colorea tu nombre","Écris et colorie ton nom","Write and colour your name"],"ابحث عن اسمك واضغط عليه، أو اكتبه:":["Busca tu nombre y púlsalo, o escríbelo:","Cherche ton nom et appuie dessus, ou écris-le :","Find your name and tap it, or type it:"],"اكتب اسمك هنا":["Escribe tu nombre aquí","Écris ton nom ici","Type your name here"],"اختيار":["Elegir","Choisir","Choose"],"✏️ تعديل الأسماء":["✏️ Editar nombres","✏️ Modifier les noms","✏️ Edit names"],"✓ تم":["✓ Hecho","✓ Terminé","✓ Done"],"🔒 الخصوصية":["🔒 Privacidad","🔒 Confidentialité","🔒 Privacy"],"كل الأسماء والنجوم والأعمال محفوظة في ذاكرة هذا المتصفح على هذا الجهاز فقط، ولا ترسلها الصفحة إلى أي مكان. مسح بيانات المتصفح يحذفها أيضاً.":["Todos los nombres, estrellas y trabajos se guardan solo en la memoria de este navegador, en este dispositivo. La página no los envía a ningún sitio. Borrar los datos del navegador también los elimina.","Tous les noms, étoiles et travaux sont enregistrés uniquement dans la mémoire de ce navigateur, sur cet appareil. La page ne les envoie nulle part. Effacer les données du navigateur les supprime aussi.","All names, stars and works are stored only in this browser’s memory on this device. The page never sends them anywhere. Clearing the browser data deletes them too."],"🗑 مسح كل البيانات المحفوظة":["🗑 Borrar todos los datos guardados","🗑 Effacer toutes les données enregistrées","🗑 Delete all saved data"],"اضغط مرة أخرى للتأكيد: سيُمسح كل شيء":["Pulsa otra vez para confirmar: se borrará todo","Appuie encore pour confirmer : tout sera effacé","Tap again to confirm: everything will be deleted"],"مُسحت كل البيانات من هذا الجهاز":["Se borraron todos los datos de este dispositivo","Toutes les données ont été effacées de cet appareil","All data was deleted from this device"],"اختر نوع الخط، فيتغيّر شكل اسمك":["Elige el estilo de letra y tu nombre cambiará de forma","Choisis le style d’écriture et la forme de ton nom changera","Choose a script style and your name changes shape"],"لكل خط شخصية: جرّب أكثر من واحد لتفتح وسام «رحّالة الخطوط». الخطوط المكتوب بجانبها «تقريبي» قريبة من الطراز وليست مطابقة له.":["Cada estilo tiene su personalidad: prueba varios para ganar la insignia «Viajero de estilos». Los marcados «aprox.» se parecen al estilo, pero no son idénticos.","Chaque style a sa personnalité : essaie-en plusieurs pour gagner le badge « Voyageur des styles ». Ceux marqués « approx. » ressemblent au style sans être identiques.","Every style has its own character: try several to unlock the “Style Traveller” badge. Those marked “approx.” resemble the style but aren’t exact."],"→ تغيير الاسم":["← Cambiar nombre","← Changer de nom","← Change name"],"خط النسخ":["Naskh","Naskh","Naskh"],"خط الرقعة":["Ruq’a","Ruqʿa","Ruq’ah"],"الخط الكوفي":["Cúfico","Coufique","Kufic"],"خط العناوين":["Títulos","Titres","Display"],"خط الأميري":["Amiri","Amiri","Amiri"],"خط النستعليق":["Nastaliq","Nastaliq","Nastaliq"],"خط عريض":["Negrita","Gras","Bold"],"الثلث (تقريبي)":["Zuluz (aprox.)","Thuluth (approx.)","Thuluth (approx.)"],"الديواني (تقريبي)":["Diwani (aprox.)","Diwani (approx.)","Diwani (approx.)"],"النسخ المشكول":["Naskh vocalizado","Naskh vocalisé","Vocalised Naskh"],"الأوضح للقراءة، وهو خط الكتب والمصاحف.":["El más legible: la letra de libros y coranes.","Le plus lisible : l’écriture des livres et des Corans.","The clearest to read: the script of books and Qur’ans."],"سريع ومختصر، وهو خط الكتابة اليدوية اليومية.":["Rápido y compacto: la letra de la escritura diaria a mano.","Rapide et compact : l’écriture manuscrite de tous les jours.","Quick and compact: the everyday handwriting script."],"هندسي بزوايا حادة، ومن أقدم الخطوط العربية.":["Geométrico, de ángulos rectos; uno de los estilos árabes más antiguos.","Géométrique, aux angles droits ; l’un des plus anciens styles arabes.","Geometric with sharp angles; one of the oldest Arabic scripts."],"عريض ومزخرف يناسب العناوين واللافتات.":["Grueso y decorativo, ideal para títulos y carteles.","Épais et décoratif, idéal pour les titres et les affiches.","Bold and decorative, good for titles and signs."],"نسخ كلاسيكي على طراز المطابع العربية القديمة.":["Naskh clásico al estilo de las antiguas imprentas árabes.","Naskh classique dans le style des anciennes imprimeries arabes.","Classic Naskh in the style of old Arabic printing presses."],"مائل رشيق، تُكتب به الفارسية والأردية.":["Inclinado y elegante; se usa para escribir persa y urdu.","Incliné et élégant ; utilisé pour écrire le persan et l’ourdou.","Slanted and graceful; used for Persian and Urdu."],"واضح وعريض، مناسب للمبتدئين.":["Claro y grueso, apto para principiantes.","Net et épais, adapté aux débutants.","Clear and bold, good for beginners."],"على طراز الثلث: حروف منحنية وامتدادات أنيقة.":["Al estilo Zuluz: letras curvas y trazos alargados elegantes.","Dans le style Thuluth : lettres courbes et élégants allongements.","Thuluth-style: curved letters and elegant extensions."],"زخرفي يقترب من الديواني: حروف متراصة وملتفّة.":["Decorativo, cercano al Diwani: letras apretadas y enroscadas.","Décoratif, proche du Diwani : lettres serrées et enroulées.","Decorative, close to Diwani: tightly packed, curling letters."],"نسخ تقليدي يُظهر الحركات والتشكيل بوضوح.":["Naskh tradicional que muestra con claridad las vocales y signos.","Naskh traditionnel qui montre clairement les voyelles et signes.","Traditional Naskh that shows the vowel marks clearly."],"→ الأسماء":["← Nombres","← Noms","← Names"],"اسمي":["Mi nombre","Mon nom","My name"],"الحروف":["Letras","Lettres","Letters"],"كلمات":["Palabras","Mots","Words"],"جمل":["Frases","Phrases","Sentences"],"اكتب جملتك هنا (حتى ٤٠ حرفاً)":["Escribe tu frase aquí (máx. 40 letras)","Écris ta phrase ici (40 lettres max.)","Type your sentence here (up to 40 letters)"],"أضف جملة":["Añadir frase","Ajouter la phrase","Add sentence"],"التشكيل: ظاهر":["Vocales: visibles","Voyelles : visibles","Vowel marks: shown"],"التشكيل: مخفي":["Vocales: ocultas","Voyelles : masquées","Vowel marks: hidden"],"خذ القلم":["Tomar el cálamo","Prendre le calame","Take the pen"],"خُذِ القَلَمَ":["Tomar el cálamo","Prendre le calame","Take the pen"],"حجم القلم":["Grosor del trazo","Taille du trait","Pen size"],"لون":["Color","Couleur","Colour"],"قوس قزح":["Arcoíris","Arc-en-ciel","Rainbow"],"↶ تراجع":["↶ Deshacer","↶ Annuler","↶ Undo"],"🗑 مسح":["🗑 Borrar","🗑 Effacer","🗑 Clear"],"✓ تحقّق":["✓ Comprobar","✓ Vérifier","✓ Check"],"التالي ←":["Siguiente →","Suivant →","Next →"],"💾 حفظ صورة":["💾 Guardar imagen","💾 Enregistrer l’image","💾 Save image"],"💾 حفظ الصورة":["💾 Guardar imagen","💾 Enregistrer l’image","💾 Save image"],"🖼 حفظ في المعرض":["🖼 Guardar en la galería","🖼 Enregistrer dans la galerie","🖼 Save to gallery"],"🖨 طباعة":["🖨 Imprimir","🖨 Imprimer","🖨 Print"],"🎨 تلوين وزخرفة عملك":["🎨 Colorea y decora tu trabajo","🎨 Colorie et décore ton travail","🎨 Colour and decorate your work"],"لوّن بنفسك":["Colorea tú","Colorie toi-même","Colour it yourself"],"🖌 فرشاة التلوين":["🖌 Pincel de color","🖌 Pinceau de coloriage","🖌 Colouring brush"],"تأثيرات":["Efectos","Effets","Effects"],"حرف مفرّغ":["Letra hueca","Lettre creuse","Hollow letter"],"ظل":["Sombra","Ombre","Shadow"],"تلوين الحروف":["Colorear letras","Colorier les lettres","Letter colour"],"بدون":["Ninguno","Aucun","None"],"لون القلم":["Color del trazo","Couleur du trait","Pen colour"],"ذهبي":["Dorado","Doré","Gold"],"غروب":["Atardecer","Coucher de soleil","Sunset"],"بحر":["Mar","Mer","Sea"],"الخلفية":["Fondo","Fond","Background"],"لون الخلفية":["Color de fondo","Couleur du fond","Background colour"],"الإطار":["Marco","Cadre","Frame"],"مزدوج":["Doble","Double","Double"],"زخرفة":["Ornamento","Ornement","Ornate"],"التشكيل والزخارف":["Vocales y ornamentos","Voyelles et ornements","Vowel marks & ornaments"],"تدوير":["Girar","Pivoter","Rotate"],"الأختام":["Sellos","Tampons","Stamps"],"ختم":["Sello","Tampon","Stamp"],"فتحة":["Fatha","Fatha","Fatha"],"فتحة عريضة":["Fatha ancha","Fatha large","Wide fatha"],"تنوين فتح":["Tanwin fatha","Tanwin fatha","Tanwin fatha"],"تنوين رفيع":["Tanwin fino","Tanwin fin","Thin tanwin"],"كسرة":["Kasra","Kasra","Kasra"],"ضمة":["Damma","Damma","Damma"],"ضمتان":["Dos dammas","Deux dammas","Double damma"],"شدّة":["Shadda","Chadda","Shadda"],"شدّة صغيرة":["Shadda pequeña","Petite chadda","Small shadda"],"سكون":["Sukun","Soukoun","Sukun"],"مدّة":["Madda","Madda","Madda"],"همزة":["Hamza","Hamza","Hamza"],"ألف خنجرية":["Alif suprascrita","Alif suscrit","Dagger alif"],"نقطة":["Punto","Point","Dot"],"نقطتان":["Dos puntos","Deux points","Two dots"],"ثلاث نقاط":["Tres puntos","Trois points","Three dots"],"نقطتان عموديتان":["Dos puntos verticales","Deux points verticaux","Two vertical dots"],"معيّن":["Rombo","Losange","Diamond"],"معيّنان":["Dos rombos","Deux losanges","Two diamonds"],"ثلاثة معيّنات":["Tres rombos","Trois losanges","Three diamonds"],"زخرفة ١":["Ornamento 1","Ornement 1","Ornament 1"],"زخرفة ٢":["Ornamento 2","Ornement 2","Ornament 2"],"زخرفة ٣":["Ornamento 3","Ornement 3","Ornament 3"],"زخرفة ٤":["Ornamento 4","Ornement 4","Ornament 4"],"ذيل قصير":["Cola corta","Queue courte","Short tail"],"ذيل طويل":["Cola larga","Queue longue","Long tail"],"اختر ختماً ثم المس اللوحة لتزيّن عملك.":["Elige un sello y toca la pizarra para decorar tu trabajo.","Choisis un tampon puis touche le tableau pour décorer ton travail.","Pick a stamp, then touch the board to decorate your work."],"وضع الأختام مفعّل: المس اللوحة لتضع الختم، واضغط الختم نفسه مرة أخرى للعودة إلى القلم.":["Modo sellos activo: toca la pizarra para poner el sello; pulsa el mismo sello otra vez para volver al cálamo.","Mode tampons actif : touche le tableau pour poser le tampon ; appuie de nouveau sur le même tampon pour revenir au calame.","Stamp mode is on: touch the board to place the stamp; tap the same stamp again to return to the pen."],"وضع التشكيل مفعّل: المس اللوحة لتضع العلامة، وأدِرها بالسهمين، واضغطها مرة أخرى للعودة إلى القلم.":["Modo vocales activo: toca la pizarra para poner la marca, gírala con las flechas y púlsala otra vez para volver al cálamo.","Mode voyelles actif : touche le tableau pour poser le signe, tourne-le avec les flèches et appuie de nouveau pour revenir au calame.","Vowel-mark mode is on: touch the board to place the mark, rotate it with the arrows, tap it again to return to the pen."],"وضع الفرشاة مفعّل: لوّن داخل الحروف بنفسك بالألوان في الأعلى، ولن يخرج اللون عن حدود الحرف. (تغيير «تلوين الحروف» يمسح تلوينك اليدوي.)":["Modo pincel activo: colorea dentro de las letras con los colores de arriba; el color no saldrá del contorno. (Cambiar «Colorear letras» borra tu coloreado a mano.)","Mode pinceau actif : colorie l’intérieur des lettres avec les couleurs du haut ; la couleur ne dépasse pas le contour. (Changer « Colorier les lettres » efface ton coloriage manuel.)","Brush mode is on: colour inside the letters with the colours above; the colour won’t leave the outline. (Changing “Letter colour” erases your hand colouring.)"],"القلم جاهز، ابدأ بالتتبّع":["El cálamo está listo, empieza a trazar","Le calame est prêt, commence à tracer","The pen is ready, start tracing"],"ابدأ بالكتابة فوق الخط المنقّط أولاً ✍️":["Primero escribe sobre la línea de puntos ✍️","Écris d’abord sur le tracé en pointillés ✍️","Start by writing over the dotted line first ✍️"],"حاول مرة أخرى، غطِّ الحرف كاملاً":["Inténtalo de nuevo: cubre toda la letra","Réessaie : couvre toute la lettre","Try again: cover the whole letter"],"أحسنت! تابِعْ لتغطّي كل الحروف":["¡Bien hecho! Sigue hasta cubrir todas las letras","Bravo ! Continue jusqu’à couvrir toutes les lettres","Well done! Keep going to cover every letter"],"رائع! قريب جداً من الكمال":["¡Genial! Casi perfecto","Super ! Presque parfait","Great! Almost perfect"],"مذهل! خطّ جميل 🌟":["¡Increíble! Qué bella caligrafía 🌟","Incroyable ! Quelle belle calligraphie 🌟","Amazing! Beautiful calligraphy 🌟"],"🖼 معرض الإنتاجات":["🖼 Galería de trabajos","🖼 Galerie des réalisations","🖼 Gallery of works"],"تُحفظ هنا نسخة من كل عمل تضغط عليه «تحقّق» أو «حفظ في المعرض»، على هذا الجهاز فقط. ⭐ تعني أنه محفوظ في المعرض.":["Aquí se guarda una copia de cada trabajo que compruebas con «Comprobar» o guardas en la galería, solo en este dispositivo. ⭐ significa guardado en la galería.","Une copie de chaque travail que tu vérifies ou enregistres dans la galerie est conservée ici, sur cet appareil uniquement. ⭐ signifie enregistré dans la galerie.","A copy of every work you check or save to the gallery is kept here, on this device only. ⭐ means saved to the gallery."],"كل التلاميذ":["Todos los alumnos","Tous les élèves","All students"],"أسماء غير محفوظة":["Nombres no guardados","Noms non enregistrés","Unsaved names"],"كل ما كُتب (مكتوب ومحفوظ)":["Todo lo escrito (escrito y guardado)","Tout ce qui a été écrit (écrit et enregistré)","Everything written (written and saved)"],"المحفوظة فقط":["Solo guardados","Enregistrés seulement","Saved only"],"التلميذ":["Alumno","Élève","Student"],"النوع":["Tipo","Type","Type"],"📦 تصدير الكل (ZIP)":["📦 Exportar todo (ZIP)","📦 Tout exporter (ZIP)","📦 Export all (ZIP)"],"→ رجوع":["← Volver","← Retour","← Back"],"لا توجد إنتاجات بعد. اضغط «تحقّق» بعد الكتابة، أو «حفظ في المعرض».":["Aún no hay trabajos. Pulsa «Comprobar» tras escribir, o «Guardar en la galería».","Aucune réalisation pour le moment. Appuie sur « Vérifier » après avoir écrit, ou « Enregistrer dans la galerie ».","No works yet. Tap “Check” after writing, or “Save to gallery”."],"عملك":["Tu trabajo","Ton travail","Your work"],"احذف؟":["¿Borrar?","Supprimer ?","Delete?"],"حُذف الإنتاج":["Trabajo eliminado","Réalisation supprimée","Work deleted"],"لا توجد إنتاجات للتصدير":["No hay trabajos para exportar","Aucune réalisation à exporter","No works to export"],"جارٍ تجهيز الملف…":["Preparando el archivo…","Préparation du fichier…","Preparing the file…"],"تعذّر تحميل أداة الضغط، تحقق من الاتصال":["No se pudo cargar la herramienta de compresión; revisa la conexión","Impossible de charger l’outil de compression ; vérifie la connexion","Couldn’t load the zip tool; check your connection"],"التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح":["La exportación no está disponible en esta vista; abre la página en el navegador","L’export n’est pas disponible dans cette vue ; ouvre la page dans le navigateur","Export isn’t available in this view; open the page in a browser"],"الحفظ غير متاح في هذا العرض":["Guardar no está disponible en esta vista","L’enregistrement n’est pas disponible dans cette vue","Saving isn’t available in this view"],"انتظر لحظة ثم أعد المحاولة":["Espera un momento y vuelve a intentarlo","Attends un instant puis réessaie","Wait a moment and try again"],"هذا التطبيق لا يدعم الحفظ، افتح الصفحة في متصفح":["Esta aplicación no permite guardar; abre la página en un navegador","Cette application ne permet pas l’enregistrement ; ouvre la page dans un navigateur","This app can’t save files; open the page in a browser"],"الملف كبير جداً، صدّر تلميذاً واحداً في كل مرة":["El archivo es demasiado grande; exporta un alumno cada vez","Le fichier est trop volumineux ; exporte un élève à la fois","The file is too large; export one student at a time"],"خطأ":["error","erreur","error"],"تم حفظ الصورة 💾":["Imagen guardada 💾","Image enregistrée 💾","Image saved 💾"],"حُفظ في المعرض 🖼":["Guardado en la galería 🖼","Enregistré dans la galerie 🖼","Saved to the gallery 🖼"],"للطباعة: استعمل زر «تصدير» (Export) ← PDF أعلى هذه الصفحة، ثم اطبع الملف. وعلى الهاتف يمكنك الضغط مطوّلاً على الصورة لحفظها.":["Para imprimir: usa el botón «Exportar» (Export) → PDF en la parte superior de esta página y luego imprime el archivo. En el móvil puedes mantener pulsada la imagen para guardarla.","Pour imprimer : utilise le bouton « Exporter » (Export) → PDF en haut de cette page, puis imprime le fichier. Sur téléphone, tu peux aussi appuyer longuement sur l’image pour l’enregistrer.","To print: use the “Export” button → PDF at the top of this page, then print the file. On a phone you can also long-press the image to save it."],"إغلاق":["Cerrar","Fermer","Close"],"→ العودة إلى الورشة":["← Volver al taller","← Retour à l’atelier","← Back to the workshop"],"علامات التشكيل والزخارف:":["Ornamentos y signos vocálicos:","Ornements et signes vocaliques :","Vowel marks and ornaments:"],"القلم الأول":["Primer trazo","Premier trait","First stroke"],"أكمل أي تتبّع بنجمة":["Completa un trazado con una estrella","Termine un tracé avec une étoile","Finish any tracing with a star"],"ريشة ذهبية":["Pluma dorada","Plume dorée","Golden quill"],"احصل على ثلاث نجوم":["Consigue tres estrellas","Obtiens trois étoiles","Earn three stars"],"سيّد اسمه":["Maestro de su nombre","Maître de son nom","Master of the name"],"ثلاث نجوم على اسمك":["Tres estrellas en tu nombre","Trois étoiles sur ton nom","Three stars on your name"],"عشرة حروف":["Diez letras","Dix lettres","Ten letters"],"تتبّع ١٠ حروف":["Traza 10 letras","Trace 10 lettres","Trace 10 letters"],"صانع كلمات":["Creador de palabras","Créateur de mots","Word maker"],"تتبّع ٣ كلمات":["Traza 3 palabras","Trace 3 mots","Trace 3 words"],"رحّالة الخطوط":["Viajero de estilos","Voyageur des styles","Style traveller"],"جرّب كل الخطوط":["Prueba todos los estilos","Essaie tous les styles","Try every style"],"سيّد الأبجدية":["Maestro del alfabeto","Maître de l’alphabet","Master of the alphabet"],"تتبّع الحروف الثمانية والعشرين":["Traza las 28 letras","Trace les 28 lettres","Trace all 28 letters"],"كاتب جمل":["Escritor de frases","Écrivain de phrases","Sentence writer"],"تتبّع ٣ جمل":["Traza 3 frases","Trace 3 phrases","Trace 3 sentences"],"فنّان التشكيل":["Artista de las vocales","Artiste des voyelles","Vowel-mark artist"],"ضع علامات التشكيل والزخارف":["Coloca signos vocálicos y ornamentos","Pose des signes vocaliques et des ornements","Place vowel marks and ornaments"],"فنّان مزخرف":["Artista decorador","Artiste décorateur","Decorating artist"],"لوّن حروفك وزيّنها بالأختام":["Colorea tus letras y decóralas con sellos","Colorie tes lettres et décore-les avec des tampons","Colour your letters and decorate them with stamps"],"صانع المعارض":["Creador de galerías","Créateur de galeries","Gallery maker"],"احفظ عملك كصورة":["Guarda tu trabajo como imagen","Enregistre ton travail comme image","Save your work as an image"]};
-const PT=[[/^حذف (.+)؟ ✕$/,["¿Eliminar $1? ✕", "Supprimer $1 ? ✕", "Delete $1? ✕"]],[/^إنجازات (.+)$/,["Logros de $1", "Réussites de $1", "$1’s achievements"]],[/^مجموع نجومك: (\d+) ★ · الأوسمة: (\d+) من (\d+)$/,["Tus estrellas: $1 ★ · Insignias: $2 de $3", "Tes étoiles : $1 ★ · Badges : $2 sur $3", "Your stars: $1 ★ · Badges: $2 of $3"]],[/^(\d+) إنتاج$/,["$1 trabajos", "$1 réalisations", "$1 works"]],[/^تم تصدير (\d+) إنتاج ✅$/,["Exportados $1 trabajos ✅", "$1 réalisations exportées ✅", "Exported $1 works ✅"]],[/^الدوران: (\d+)° · الحجم يتناسب تلقائياً مع الكلمة، وتتحكم فيه أزرار حجم القلم$/,["Giro: $1° · El tamaño se adapta a la palabra y se controla con los botones de grosor", "Rotation : $1° · La taille s’adapte au mot et se règle avec les boutons de taille du trait", "Rotation: $1° · Size adapts to the word and follows the pen-size buttons"]],[/^تغطية (\d+)٪ · دقّة (\d+)٪$/,["Cobertura $1% · Precisión $2%", "Couverture $1 % · Précision $2 %", "Coverage $1% · Accuracy $2%"]],[/^(\S+) وسام جديد: (.+)$/,["$1 Nueva insignia: $2", "$1 Nouveau badge : $2", "$1 New badge: $2"]],[/^تعذّر الحفظ \((.*)\)$/,["No se pudo guardar ($1)", "Échec de l’enregistrement ($1)", "Could not save ($1)"]],[/^((?:خط|الخط|النسخ|الثلث|الديواني)[^:]*): (.+)$/,["$1: $2", "$1 : $2", "$1: $2"]]];
-const LI={es:0,fr:1,en:2},AR=/[\u0600-\u06FF]/;let LG='ar';
-const ORIG=new WeakMap(),LAST=new WeakMap(),OA=new WeakMap(),LA=new WeakMap(),AT=['placeholder','title','aria-label','alt'];
-function tr(str,po){if(LG==='ar')return str;const k=str.trim(),i=LI[LG];
-if(!po&&TR[k])return str.replace(k,()=>TR[k][i]);
-for(const[re,out]of PT){const m=k.match(re);if(m)return str.replace(k,()=>out[i].replace(/\$(\d)/g,(_,n)=>tr(m[n])))}return str}
-function skipK(n){const p=n.parentElement;if(!p||p.closest('script,style,#items,.pv,textarea'))return 2;return(p.closest('#chips')||p.tagName==='FIGCAPTION')?1:0}
-function doText(n){const sk=skipK(n);if(sk===2)return;
-if(!ORIG.has(n)){if(!AR.test(n.nodeValue))return;ORIG.set(n,n.nodeValue)}else if(LAST.has(n)&&n.nodeValue!==LAST.get(n))ORIG.set(n,n.nodeValue);
-const o=ORIG.get(n),v=LG==='ar'?o:tr(o,sk===1);if(n.nodeValue!==v)n.nodeValue=v;LAST.set(n,v)}
-function doAttr(e,a){const v=e.getAttribute(a);if(v==null)return;let m=OA.get(e),l=LA.get(e);if(!m){m={};l={};OA.set(e,m);LA.set(e,l)}
-if(!(a in m)){if(!AR.test(v))return;m[a]=v}else if(a in l&&v!==l[a])m[a]=v;
-const nv=LG==='ar'?m[a]:tr(m[a]);if(v!==nv)e.setAttribute(a,nv);l[a]=nv}
-function scan(r){if(r.nodeType===3){doText(r);return}if(r.nodeType!==1&&r.nodeType!==9)return;
-const w=document.createTreeWalker(r,4);let n;while(n=w.nextNode())doText(n);
-const els=r.nodeType===1?[r,...r.querySelectorAll('[placeholder],[title],[aria-label],[alt]')]:r.querySelectorAll('[placeholder],[title],[aria-label],[alt]');
-els.forEach(e=>AT.forEach(a=>doAttr(e,a)))}
-new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doAttr(m.target,m.attributeName);else m.addedNodes.forEach(scan)}})
-.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
-function setLang(l){LG=LI[l]!==undefined?l:'ar';document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';G.lang=LG;save();$('#lang').value=LG;scan(document.documentElement)}
-$('#lang').onchange=e=>setLang(e.target.value);
-setLang(G.lang||'ar');
 </script>
 </body>
 </html>
