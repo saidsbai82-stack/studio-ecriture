@@ -453,10 +453,14 @@ x.fillStyle=S.bg;x.fillRect(0,0,o.width,o.height);[lf,c,ld].forEach(k=>x.drawIma
 x.setTransform(D,0,0,D,0,0);drawFrame(x,W,H,S.frame);
 return o}
 let DL=null;
-(async()=>{try{DL=await window.claude?.use('downloads')}catch(e){}if(DL){$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide')}})();
-async function saveImg(){if(!DL||!W)return;
+async function getDL(){if(DL)return DL;try{const c=window.claude||(typeof claude!=='undefined'?claude:null);DL=c?await c.use('downloads'):null}catch(e){DL=null}
+if(DL){$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide')}return DL}
+getDL();setTimeout(getDL,2500);
+const dlErr=e=>{const c=e&&e.code;if(c==='declined')return;
+toast(c==='rate_limited'?'انتظر لحظة ثم أعد المحاولة':c==='host_unavailable'?'هذا التطبيق لا يدعم الحفظ، افتح الصفحة في متصفح':c==='too_large'?'الملف كبير جداً، صدّر مستوى واحداً':'تعذّر الحفظ ('+(c||(e&&e.message)||'خطأ')+')')};
+async function saveImg(){if(!W)return;if(!await getDL()){toast('الحفظ غير متاح في هذا العرض');return}
 try{const b=await new Promise(r=>compose().toBlob(r,'image/png'));await DL.save({filename:'khat-art.png',data:b});P.saved=true;save();award();capture(true);toast('تم حفظ الصورة 💾')}
-catch(e){if(!e||e.code!=='declined')toast('تعذّر الحفظ هنا')}}
+catch(e){dlErr(e)}}
 $('#sv').onclick=$('#pvs').onclick=saveImg;
 $('#pr').onclick=()=>{if(!W)return;$('#pvi').src=compose().toDataURL('image/png');$('#pv').classList.remove('hide')};
 $('#pvx').onclick=()=>$('#pv').classList.add('hide');
@@ -495,14 +499,18 @@ $('#gl').onchange=$('#gk').onchange=()=>{S.gdel=-1;renderG()};
 $('#gback').onclick=()=>S.gfrom==='s3'?show(3):home();
 $('#gg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
 if(S.gdel===i){await wDel(GL[i].id);S.gdel=-1;toast('حُذف الإنتاج')}else S.gdel=i;renderG()};
+async function needZip(){if(window.JSZip)return true;
+for(const u of ['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js']){
+await new Promise(r=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>r(1);sc.onerror=()=>r(0);document.head.appendChild(sc)});if(window.JSZip)return true}return false}
 $('#gx').onclick=async()=>{const a=await items();if(!a.length){toast('لا توجد إنتاجات للتصدير');return}
-if(!window.JSZip){toast('تعذّر تحميل أداة الضغط، تحقق من الاتصال');return}
-if(!DL){toast('التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح');return}
+if(!await getDL()){toast('التصدير غير متاح في هذا العرض، افتح الصفحة في المتصفح');return}
+toast('جارٍ تجهيز الملف…');
+if(!await needZip()){toast('تعذّر تحميل أداة الضغط، تحقق من الاتصال');return}
 const z=new JSZip(),seen={},cl=x=>(x||'').replace(/[\\/:*?"<>|\n]/g,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x';
 a.forEach(r=>{const base=`${cl(lvlOf(r)||'بدون مستوى')}/${cl(nameOf(r))}/${cl(r.text)} - ${cl(r.style)}.png`;let f=base;
 if(seen[base]){seen[base]++;f=base.replace(/\.png$/,` (${seen[base]}).png`)}else seen[base]=1;z.file(f,r.blob)});
 try{const b=await z.generateAsync({type:'blob'});await DL.save({filename:'khat-works.zip',data:b});toast(`تم تصدير ${a.length} إنتاج ✅`)}
-catch(e){if(!e||e.code!=='declined')toast('تعذّر التصدير')}};
+catch(e){dlErr(e)}};
 renderS1();
 </script>
 </body>
