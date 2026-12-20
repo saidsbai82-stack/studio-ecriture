@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>استوديو الخط العربي</title>
+<title>ورشة الخط العربي</title>
 <meta name="claude:search" content="Interactive Arabic calligraphy learning studio. Children pick or type a name, choose one of seven script styles, then trace dashed letters, words or their name with a reed pen and coloured ink. Includes scoring, stars and achievement badges. Looks like an ink-navy and parchment classroom smartboard activity.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,7 +137,7 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 <body>
 <header>
 <button id="pb">🏅 إنجازاتي</button>
-<h1>لغة الضاد تجمعنا</h1>
+<h1>ورشة الخط العربي</h1>
 <p class="sub">سِحْرُ الخَطِّ العَرَبِيِّ</p>
 </header>
 <main>
@@ -185,7 +185,7 @@ body.cmp header{max-width:1500px}#s3.card{max-width:1500px;padding:16px 20px}
 <h2>إنجازاتي</h2>
 <p class="hint" id="tot"></p>
 <div class="badges" id="bds"></div>
-<div class="row"><button class="btn dark" id="back3">→ العودة إلى الاستوديو</button></div>
+<div class="row"><button class="btn dark" id="back3">→ العودة إلى الورشة</button></div>
 </section>
 <section id="s5" class="card hide">
 <h2>المستويات الدراسية</h2>
@@ -452,10 +452,8 @@ function compose(){const o=document.createElement('canvas');o.width=c.width;o.he
 x.fillStyle=S.bg;x.fillRect(0,0,o.width,o.height);[lf,c,ld].forEach(k=>x.drawImage(k,0,0));
 x.setTransform(D,0,0,D,0,0);drawFrame(x,W,H,S.frame);
 return o}
-const dlFallback={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}};
-let DL=dlFallback;
-$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide');
-(async()=>{try{const d=await window.claude?.use('downloads');if(d)DL=d}catch(e){}})();
+let DL=null;
+(async()=>{try{DL=await window.claude?.use('downloads')}catch(e){}if(DL){$('#sv').classList.remove('hide');$('#pvs').classList.remove('hide')}})();
 async function saveImg(){if(!DL||!W)return;
 try{const b=await new Promise(r=>compose().toBlob(r,'image/png'));await DL.save({filename:'khat-art.png',data:b});P.saved=true;save();award();capture(true);toast('تم حفظ الصورة 💾')}
 catch(e){if(!e||e.code!=='declined')toast('تعذّر الحفظ هنا')}}
